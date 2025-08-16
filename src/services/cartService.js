@@ -3,6 +3,7 @@ function cartService() {
 
     const addToCart = (product) => {
         const existingProduct = cart.find(item => item.id === product.id);
+        console.log(`${product.title} added to cart`);
         if (existingProduct) {
             existingProduct.quantity += 1;
         } else {
@@ -23,6 +24,8 @@ function cartService() {
 
     const editQuantity = (product, quantity) => {
         const index = cart.findIndex(item => item.id === product.id);
+
+        console.log(`${product.title} changed quantity to ${product.quantity}`);
 
         if(index === -1) {
             throw new Error('Product not in cart');
