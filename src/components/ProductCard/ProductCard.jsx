@@ -2,13 +2,21 @@ import { useState } from 'react';
 import styles from './ProductCard.module.css';
 import AddToCart from '../AddToCart/AddToCard.jsx';
 import cartAPI from '../../services/cartServiceInstance.js';
+import ToastNotify from '../ToastNotification/ToastSuccess.jsx';
+import useToast from '../../hooks/useToast.jsx';
 
 function ProductCard({ productDetails }) {
+    const {showToast} = useToast();
     const [quantity, setQuantity] = useState(0);
+
+    const notify = () => {
+        showToast(`${productDetails.title} added to cart`, "success");
+    }
 
     const addToCartHandler = () => {
         console.log(productDetails.id + ' ' + productDetails.title);
         cartAPI.addToCart(productDetails);
+        notify();
     }
 
     return(
