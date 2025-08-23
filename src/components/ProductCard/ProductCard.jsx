@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import styles from './ProductCard.module.css';
 import AddToCart from '../AddToCart/AddToCard.jsx';
 import cartAPI from '../../services/cartServiceInstance.js';

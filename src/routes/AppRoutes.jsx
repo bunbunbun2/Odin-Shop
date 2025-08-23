@@ -5,6 +5,7 @@ import Shop from "../pages/Shop/Shop.jsx";
 import Cart from '../pages/Cart/Cart.jsx';
 
 import cartAPI from '../services/cartServiceInstance.js';
+import ProductPage from '../pages/ProductPage/ProductPage.jsx';
 
 const routes = [
     {
@@ -16,6 +17,7 @@ const routes = [
             { path: "home", element: <HomePage /> },
             { path: 'shop', element: <Shop /> },
             { path: 'cart', element: <Cart cartEntryDetails={cartAPI}/> },
+            { path: 'product/:id', element: <ProductPage /> }
         ]
     },
 ];

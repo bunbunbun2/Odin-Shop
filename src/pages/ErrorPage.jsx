@@ -1,7 +1,7 @@
 function ErrorPage() {
     return(
         <>
-            Error!
+            Error page!
         </>
     );
 }
