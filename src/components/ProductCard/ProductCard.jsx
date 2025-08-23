@@ -7,7 +7,6 @@ import useToast from '../../hooks/useToast.jsx';
 
 function ProductCard({ productDetails }) {
     const {showToast} = useToast();
-    const [quantity, setQuantity] = useState(0);
 
     const notify = () => {
         showToast(`${productDetails.title} added to cart`, "success");
