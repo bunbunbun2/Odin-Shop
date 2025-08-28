@@ -3,6 +3,7 @@ import AddToCart from '../AddToCart/AddToCard.jsx';
 import cartAPI from '../../services/cartServiceInstance.js';
 import ToastNotify from '../ToastNotification/ToastSuccess.jsx';
 import useToast from '../../hooks/useToast.jsx';
+import { Link } from 'react-router-dom';
 
 function ProductCard({ productDetails }) {
     const {showToast} = useToast();
@@ -16,14 +17,13 @@ function ProductCard({ productDetails }) {
         cartAPI.addToCart(productDetails);
         notify();
     }
-
     return(
         <div className={styles.card}>
             <div className={styles.imgContainer}>
                 <img src={productDetails.image}></img>
             </div>
             <div className={styles.details}>
-                <h3 id={styles.title}>{productDetails && productDetails.title}</h3>
+                <Link to={`../product/${productDetails.id}`} >{productDetails && productDetails.title}</Link>
                 <p className={styles.price}>$ {productDetails && productDetails.price}</p>
             </div>
             <div className={styles.addToCartContainer}>

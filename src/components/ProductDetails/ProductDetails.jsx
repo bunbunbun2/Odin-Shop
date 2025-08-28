@@ -1,3 +1,4 @@
+import AddToCart from '../AddToCart/AddToCard';
 import styles from './ProductDetails.module.css';
 import { useEffect, useState } from 'react';
 
@@ -19,8 +20,9 @@ export default function ProductDetails({id}) {
             </div>
             <div className={`${styles.detailsContainer}`}>
                 <h3>{product.title}</h3>
-                <p className={`${styles.bold} ${styles.blue}`}>$ {product.price}</p>
-                <p>{product.description}</p>
+                <p className={`${styles.bold} ${styles.blue} `}>$ {product.price}</p>
+                <p className={`${styles.description}`}>{product.description}</p>
+                <AddToCart productDetails={product}/>
             </div>
         </div>
     }

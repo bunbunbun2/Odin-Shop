@@ -1,33 +1,32 @@
 import { useState } from "react";
 import styles from "./AddToCard.module.css";
+import cartAPI from "../../services/cartServiceInstance.js";
 
-function AddToCart({ quantity, cart }) {
+function AddToCart({productDetails}) {
+
     const [displayInput, setDisplayInput] = useState(false);
+    const [quantity, setQuantity] = useState(0);
 
     const onAddToCartButtonClicked = (e) => {
         e.preventDefault();
         setDisplayInput(true);
-
-        if(quantity.data === 1) {
-            quantity.setQuantity(1);
-        }
-
-        cart.addToCartHandler();
     }
 
     const onInputValueChange = (e) => {
         const val = e.target.value;
-        quantity.setQuantity(val);
+        setQuantity(val);
     }
 
     const onOkButtonClicked = () => {
-        cart.editQuantityHandler();
+        for (let i = 0; i < quantity; i++) {
+            cartAPI.addToCart(productDetails);
+        }
         setDisplayInput(false);
     }
 
     const component = displayInput ? 
     <div className={styles.inputDisplayContainer}>
-        <input placeholder='amount' type='number' value={quantity.data} onChange={onInputValueChange}></input>
+        <input placeholder='amount' type='number' value={quantity} onChange={onInputValueChange}></input>
         <button className={styles.smallButton} onClick={onOkButtonClicked}>Ok</button>
     </div> : 
     <button className={styles.largeButton} onClick={onAddToCartButtonClicked}>Add to Cart</button>
