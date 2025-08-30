@@ -23,12 +23,10 @@ function ProductCard({ productDetails }) {
                 <img src={productDetails.image}></img>
             </div>
             <div className={styles.details}>
-                <Link to={`../product/${productDetails.id}`} >{productDetails && productDetails.title}</Link>
+                <a id={styles.heading}><Link to={`../product/${productDetails.id}`} >{productDetails && productDetails.title}</Link> </a>
                 <p className={styles.price}>$ {productDetails && productDetails.price}</p>
             </div>
-            <div className={styles.addToCartContainer}>
-                <button onClick={addToCartHandler}>Add to cart</button>
-            </div>
+            <button onClick={addToCartHandler}>Add to cart</button>
         </div>
     );
 }
