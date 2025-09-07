@@ -1,12 +1,13 @@
 table {
-    max-width: 1280px;
+  max-width: 1280px;
 }
 
-table, th, td {
-    text-align: center;
-    border: 1px solid #333;
+table,
+th,
+td {
+  text-align: center;
+  border: 1px solid #333;
 }
 
 thead(1) {
-
 }

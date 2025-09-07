@@ -1,9 +1,5 @@
 function ErrorPage() {
-    return(
-        <>
-            Error page!
-        </>
-    );
+  return <>Error page!</>;
 }
 
 export default ErrorPage;

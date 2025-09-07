@@ -1,38 +1,38 @@
 .container {
-    display: flex;
-    flex-direction: row;
-    gap: 2rem;
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
 
-    max-width: 1280px;
+  max-width: 1280px;
 }
 
 .imageContainer {
-    max-width: 50%;
+  max-width: 50%;
 }
 
 .bold {
-    font-weight: bold;
+  font-weight: bold;
 }
 
 .blue {
-    color: #646CFF;
+  color: #646cff;
 }
 
 .detailsContainer {
-    text-align: start;
+  text-align: start;
 
-    padding: 20px;
+  padding: 20px;
 
-    max-width: 50%;
+  max-width: 50%;
 
-    display: flex;
-    flex-direction: column;
+  display: flex;
+  flex-direction: column;
 }
 
 h3 {
-    margin-bottom: 1.2rem;
+  margin-bottom: 1.2rem;
 }
 
 .description {
-    padding: 1rem 1.2rem;
+  padding: 1rem 1.2rem;
 }

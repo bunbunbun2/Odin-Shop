@@ -17,23 +17,23 @@ button:hover {
 }
 
 .largeButton {
-    width: calc(100% - 24px);
+  width: calc(100% - 24px);
 }
 
 .smallButton {
-    width: 40%;
-    height: 100%;
+  width: 40%;
+  height: 100%;
 }
 
 .inputDisplayContainer {
-    display: flex; 
-    flex-direction: row;
-    justify-content: center;
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
 
-    width: 100%;
+  width: 100%;
 
-    gap: 5px;
-    box-sizing: border-box;
+  gap: 5px;
+  box-sizing: border-box;
 }
 
 input[type="number"] {
