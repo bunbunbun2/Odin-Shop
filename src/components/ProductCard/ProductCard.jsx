@@ -1,12 +1,12 @@
 import styles from "./ProductCard.module.css";
-import AddToCart from "../AddToCart/AddToCard.jsx";
-import cartAPI from "../../services/cartServiceInstance.js";
-import ToastNotify from "../ToastNotification/ToastSuccess.jsx";
 import useToast from "../../hooks/useToast.jsx";
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import { ShopContext } from "../../App.jsx";
 
 function ProductCard({ productDetails }) {
   const { showToast } = useToast();
+  const { addToCart } = useContext(ShopContext);
 
   const notify = () => {
     showToast(`${productDetails.title} added to cart`, "success");
@@ -14,7 +14,7 @@ function ProductCard({ productDetails }) {
 
   const addToCartHandler = () => {
     console.log(productDetails.id + " " + productDetails.title);
-    cartAPI.addToCart(productDetails);
+    addToCart(productDetails);
     notify();
   };
   return (

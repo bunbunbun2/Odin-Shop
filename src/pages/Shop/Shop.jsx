@@ -1,9 +1,10 @@
 import styles from "./Shop.module.css";
 import ProductCard from "../../components/ProductCard/ProductCard";
-import useProducts from "../../hooks/useProducts.jsx";
+import { ShopContext } from "../../App.jsx";
+import { useContext } from "react";
 
 function Shop() {
-  const { products, loading } = useProducts();
+  const { products, loading } = useContext(ShopContext);
 
   const productsList =
     products &&

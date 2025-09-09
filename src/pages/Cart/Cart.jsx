@@ -1,12 +1,15 @@
 import styles from "./Cart.module.css";
-import cartAPI from "../../services/cartServiceInstance.js";
 import CartEntry from "../../components/cartEntry/CartEntry.jsx";
+import { ShopContext } from "../../App.jsx";
+import { useContext } from "react";
 
 function Cart() {
+
+  const { cart } = useContext(ShopContext);
   // render cart
-  const cartDetails = cartAPI.getCart().map((item) => {
+  const cartDetails = cart.map((item, index) => {
     console.log(`Adding ${item.title}`);
-    return <CartEntry cartEntryDetails={item} key={item.id} />;
+    return <CartEntry cartEntryDetails={item} key={index} />;
   });
 
   return (
